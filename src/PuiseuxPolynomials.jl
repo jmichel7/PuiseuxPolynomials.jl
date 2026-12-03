@@ -1281,6 +1281,12 @@ function Base.gcd(a::Mvp,b::Mvp)
     return Mvp(gcd(reduce(gcd,coefficients(a)),reduce(gcd,coefficients(b))))
   end
   v=first(vars)
+  if length(a)+length(b)<=100 # Kimi heuristic
+    best=argmin(v->(degree(a,v)+degree(b,v)),vars)
+    if degree(a,best)+degree(b,best)<degree(a,v)+degree(b,v)-1
+      v=best
+    end
+  end
   if length(va)+length(vb)-length(vars)==1 Mvp(srgcd(Pol(a),Pol(b)),v)
   else                                 srgcd(Pol(a,v),Pol(b,v))(Mvp(v))
   end
@@ -1368,6 +1374,7 @@ function LaurentPolynomials.Frac(a::T,b::T;pol=false,prime=false)::Frac{T} where
     a,b=exactdiv(a,d),exactdiv(b,d)
     a,b=promote(a,b)
   end
+  if eltype(b)<:Integer && !iszero(b) && first(coefficients(b))<0 a,b=(-a,-b) end
   if scalar(b)==-1 a,b=(-a,-b) end
   LaurentPolynomials.Frac_(a,b)
 end
@@ -1570,6 +1577,7 @@ There is no keyword to change the order of the variables. We suggest to use
 function grobner_basis(F;lt=lex)
 # Cox-Little-O'Shea Th. 9 §10 chap.2
   F=copy(F)*1//1
+  filter!(!iszero,F)
   B=[(i,j) for j in 1:length(F) for i in 1:j-1]
   t=length(F)
   while !isempty(B)
