@@ -184,7 +184,7 @@ julia> p/2
 Mvp{Float64}: 1.5xy⁻²+2.0
 
 julia> p//2
-Mvp{Rational{Int64}}: (3//2)xy⁻²+2//1
+Mvp{Rational{Int64}}: (3//2)xy⁻²+2
 ```
 
 When  converting an `Mvp` to another type of `Mvp` one needs to specify the
@@ -1082,7 +1082,7 @@ julia> p(x=y)
 Mvp{Int64}: 7y⁴-2
 
 julia> p(x=y,y=x)
-Mvp{Rational{Int64}}: -2//1+(7//1)x⁻¹y⁵
+Mvp{Rational{Int64}}: -2+7x⁻¹y⁵
 ```
 Evaluating an `Mvp` which is a Puiseux polynomial may cause calls to `root`
 
@@ -1556,21 +1556,21 @@ julia> @Mvp x,y,z; F=[x^2+y^2+z^2-1,x^2-y+z^2,x-z]
 
 julia> grobner_basis(F)
 3-element Vector{Mvp{Rational{Int64}, Int64}}:
- (1//1)x+(-1//1)z
- (-1//1)y+(2//1)z²
- (4//1)z⁴+(2//1)z²-1//1
+ x-z
+ -y+2z²
+ 4z⁴+2z²-1
 
 julia> grobner_basis(F;lt=grlex)
 3-element Vector{Mvp{Rational{Int64}, Int64}}:
- (1//1)x+(-1//1)z
- (1//1)y²+(1//1)y-1//1
- (-1//1)y+(2//1)z²
+ x-z
+ y²+y-1
+ -y+2z²
 
 julia> grobner_basis(F;lt=grevlex)
 3-element Vector{Mvp{Rational{Int64}, Int64}}:
- (1//1)x+(-1//1)z
- (1//1)y²+(1//1)y-1//1
- (2//1)x²+(-1//1)y
+ x-z
+ y²+y-1
+ 2x²-y
 ```
 There is no keyword to change the order of the variables. We suggest to use
 `rename_variables` for this purpose.
