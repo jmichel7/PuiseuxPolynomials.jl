@@ -605,7 +605,8 @@ ismonomial(x::Mvp)=length(x)==1 && isone(last(term(x,1))) # a non-zero monomial
 
 function Base.show(io::IO, p::Mvp)
   if get(io,:limit,false) || get(io,:TeX,false)
-    show(IOContext(io,:showbasis=>nothing),p.d)
+    io=IOContext(io,:showbasis=>nothing, :typeinfo=>eltype(p))
+    show(io,p.d)
     # :showbasis=>nothing necessary if called when already showing a ModuleElt
   elseif get(io,:naive,false)
     show(IOContext(io,:limit=>true,:showbasis=>(io,s)->repr(s)),p.d)
